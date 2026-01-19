@@ -1,224 +1,1916 @@
-<?xml version="1.0" encoding="ascii"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-          "DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>rcssmin</title>
-  <link rel="stylesheet" href="epydoc.css" type="text/css" />
-  <script type="text/javascript" src="epydoc.js"></script>
-</head>
-
-<body bgcolor="white" text="black" link="blue" vlink="#204080"
-      alink="#204080">
-<!-- ==================== NAVIGATION BAR ==================== -->
-<table class="navbar" border="0" width="100%" cellpadding="0"
-       bgcolor="#a0c0ff" cellspacing="0">
-  <tr valign="middle">
-  <!-- Home link -->
-      <th bgcolor="#70b0f0" class="navbar-select"
-          >&nbsp;&nbsp;&nbsp;Home&nbsp;&nbsp;&nbsp;</th>
-
-  <!-- Tree link -->
-      <th>&nbsp;&nbsp;&nbsp;<a
-        href="module-tree.html">Trees</a>&nbsp;&nbsp;&nbsp;</th>
-
-  <!-- Index link -->
-      <th>&nbsp;&nbsp;&nbsp;<a
-        href="identifier-index.html">Indices</a>&nbsp;&nbsp;&nbsp;</th>
-
-  <!-- Help link -->
-      <th>&nbsp;&nbsp;&nbsp;<a
-        href="help.html">Help</a>&nbsp;&nbsp;&nbsp;</th>
-
-  <!-- Project homepage -->
-      <th class="navbar" align="right" width="100%">
-        <table border="0" cellpadding="0" cellspacing="0">
-          <tr><th class="navbar" align="center"
-            ><a href="http://opensource.perlig.de/rcssmin/" target="_top">Visit rcssmin Online</a></th>
-          </tr></table></th>
-  </tr>
-</table>
-<table width="100%" cellpadding="0" cellspacing="0">
-  <tr valign="top">
-    <td width="100%">
-      <span class="breadcrumbs">
-        Module&nbsp;rcssmin
-      </span>
-    </td>
-    <td>
-      <table cellpadding="0" cellspacing="0">
-        <!-- hide/show private -->
-      </table>
-    </td>
-  </tr>
-</table>
-<!-- ==================== MODULE DESCRIPTION ==================== -->
-<h1 class="epydoc">Module rcssmin</h1><p class="nomargin-top"><span class="codelink"><a href="rcssmin-pysrc.html">source&nbsp;code</a></span></p>
-<p>CSS Minifier.</p>
-<p>The minifier is based on the semantics of the <a class="rst-reference external" href="https://github.com/yui/yuicompressor/" target="_top">YUI compressor</a>, which
-itself is based on <a class="rst-reference external" href="https://github.com/isaacs/cssmin/" target="_top">the rule list by Isaac Schlueter</a>.</p>
-<p>This module is a re-implementation aiming for speed instead of maximum
-compression, so it can be used at runtime (rather than during a preprocessing
-step). RCSSmin does syntactical compression only (removing spaces, comments
-and possibly semicolons). It does not provide semantic compression (like
-removing empty blocks, collapsing redundant properties etc). It does, however,
-support various CSS hacks (by keeping them working as intended).</p>
-<p>Here's a feature list:</p>
-<ul class="rst-simple">
-<li>Strings are kept, except that escaped newlines are stripped</li>
-<li>Space/Comments before the very end or before various characters are
-stripped: <tt class="rst-docutils literal"><span class="pre">:{});=&gt;+],!</span></tt> (The colon (<tt class="rst-docutils literal">:</tt>) is a special case, a single
-space is kept if it's outside a ruleset.)</li>
-<li>Space/Comments at the very beginning or after various characters are
-stripped: <tt class="rst-docutils literal"><span class="pre">{}(=:&gt;+[,!</span></tt></li>
-<li>Optional space after unicode escapes is kept, resp. replaced by a simple
-space</li>
-<li>whitespaces inside <tt class="rst-docutils literal">url()</tt> definitions are stripped</li>
-<li>Comments starting with an exclamation mark (<tt class="rst-docutils literal">!</tt>) can be kept optionally.</li>
-<li>All other comments and/or whitespace characters are replaced by a single
-space.</li>
-<li>Multiple consecutive semicolons are reduced to one</li>
-<li>The last semicolon within a ruleset is stripped</li>
-<li>CSS Hacks supported:<ul>
-<li>IE7 hack (<tt class="rst-docutils literal"><span class="pre">&gt;/**/</span></tt>)</li>
-<li>Mac-IE5 hack (<tt class="rst-docutils literal"><span class="pre">/*\*/.../**/</span></tt>)</li>
-<li>The boxmodelhack is supported naturally because it relies on valid CSS2
-strings</li>
-<li>Between <tt class="rst-docutils literal"><span class="pre">:first-line</span></tt> and the following comma or curly brace a space is
-inserted. (apparently it's needed for IE6)</li>
-<li>Same for <tt class="rst-docutils literal"><span class="pre">:first-letter</span></tt></li>
-</ul>
-</li>
-</ul>
-<p>rcssmin.c is a reimplementation of rcssmin.py in C and improves runtime up to
-factor 100 or so (depending on the input). docs/BENCHMARKS in the source
-distribution contains the details.</p>
-<p>Both python 2 (&gt;= 2.4) and python 3 are supported.</p>
-
-<hr />
-<div class="fields">      <p><strong>Copyright:</strong>
-        Copyright 2011 - 2014
-Andr&#233; Malo or his licensors, as applicable
-      </p>
-      <p><strong>License:</strong>
-        <p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at</p>
-<blockquote>
-<a class="rst-reference external" href="http://www.apache.org/licenses/LICENSE-2.0" target="_top">http://www.apache.org/licenses/LICENSE-2.0</a></blockquote>
-<p>Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.</p>
-      </p>
-      <p><strong>Version:</strong>
-        1.0.5
-      </p>
-      <p><strong>Author:</strong>
-        Andr&#233; Malo
-      </p>
-</div><!-- ==================== FUNCTIONS ==================== -->
-<a name="section-Functions"></a>
-<table class="summary" border="1" cellpadding="3"
-       cellspacing="0" width="100%" bgcolor="white">
-<tr bgcolor="#70b0f0" class="table-header">
-  <td align="left" colspan="2" class="table-header">
-    <span class="table-header">Functions</span></td>
-</tr>
-<tr>
-    <td width="15%" align="right" valign="top" class="summary">
-      <span class="summary-type"><tt class="rst-docutils literal">str</tt></span>
-    </td><td class="summary">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr>
-          <td><span class="summary-sig"><a href="rcssmin-module.html#cssmin" class="summary-sig-name">cssmin</a>(<span class="summary-sig-arg">style</span>,
-        <span class="summary-sig-arg">keep_bang_comments</span>=<span class="summary-sig-default">False</span>)</span><br />
-      Minify CSS.</td>
-          <td align="right" valign="top">
-            <span class="codelink"><a href="rcssmin-pysrc.html#cssmin">source&nbsp;code</a></span>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Energy Audit - Understanding Your Thermodynamic Baseline</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap');
+        
+        :root {
+            --bg-primary: #faf8f5;
+            --bg-secondary: #f0ebe3;
+            --bg-card: #ffffff;
+            --text-primary: #2c2416;
+            --text-secondary: #5a4e3a;
+            --text-muted: #8a7d6b;
+            --accent-primary: #c17744;
+            --accent-secondary: #8b6239;
+            --border: #d4cbb8;
+            --success: #6b8e4e;
+            --warning: #d99748;
+            --danger: #c55447;
+            --info: #5a7f9e;
+            --shadow: rgba(44, 36, 22, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid var(--accent-primary);
+        }
+        
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--accent-secondary);
+            margin: 2rem 0 1rem;
+        }
+        
+        h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 1.5rem 0 0.75rem;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .intro {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        
+        .info-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--info);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .info-box h4 {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section {
+            background: var(--bg-card);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+            border-top: 3px solid var(--accent-primary);
+        }
+        
+        .path-selector {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .path-option {
+            background: var(--bg-card);
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .path-option:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 6px 16px var(--shadow);
+            transform: translateY(-2px);
+        }
+        
+        .path-option.selected {
+            border-color: var(--accent-primary);
+            background: linear-gradient(135deg, rgba(193, 119, 68, 0.05), rgba(139, 98, 57, 0.05));
+            box-shadow: 0 6px 20px var(--shadow);
+        }
+        
+        .path-option input[type="radio"] {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        
+        .path-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+            padding-right: 3rem;
+        }
+        
+        .path-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .path-examples {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .help-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-style: italic;
+        }
+        
+        input[type="number"],
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--bg-primary);
+            transition: all 0.3s ease;
+        }
+        
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: var(--bg-card);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+        }
+        
+        .radio-option:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-card);
+        }
+        
+        .radio-option input[type="radio"] {
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+            cursor: pointer;
+        }
+        
+        .radio-option.selected {
+            border-color: var(--accent-primary);
+            background: var(--bg-card);
+            box-shadow: 0 2px 6px var(--shadow);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        button:focus {
+            outline: 3px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+        
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--bg-card);
+            border-color: var(--accent-primary);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .results {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 20px rgba(193, 119, 68, 0.3);
+        }
+        
+        .score-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+            margin: 1rem 0;
+        }
+        
+        .score-label {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        
+        .metric-breakdown {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .metric-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            align-items: center;
+        }
+        
+        .metric-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .metric-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+        }
+        
+        .baseline-display {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--info);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .baseline-display h3 {
+            margin-top: 0;
+        }
+        
+        .interpretation {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .interpretation h4 {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .zone-positive {
+            border-left-color: var(--success);
+        }
+        
+        .zone-neutral {
+            border-left-color: var(--warning);
+        }
+        
+        .zone-negative {
+            border-left-color: var(--danger);
+        }
+        
+        .recommendations {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .recommendations ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .recommendations li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .recommendations strong {
+            color: var(--accent-secondary);
+        }
+        
+        .progress-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border);
+        }
+        
+        .history-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .history-date {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .history-score {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
             
-          </td>
-        </tr>
-      </table>
-      
-    </td>
-  </tr>
-</table>
-<!-- ==================== FUNCTION DETAILS ==================== -->
-<a name="section-FunctionDetails"></a>
-<table class="details" border="1" cellpadding="3"
-       cellspacing="0" width="100%" bgcolor="white">
-<tr bgcolor="#70b0f0" class="table-header">
-  <td align="left" colspan="2" class="table-header">
-    <span class="table-header">Function Details</span></td>
-</tr>
-</table>
-<a name="cssmin"></a>
-<div>
-<table class="details" border="1" cellpadding="3"
-       cellspacing="0" width="100%" bgcolor="white">
-<tr><td>
-  <table width="100%" cellpadding="0" cellspacing="0" border="0">
-  <tr valign="top"><td>
-  <h3 class="epydoc"><span class="sig"><span class="sig-name">cssmin</span>(<span class="sig-arg">style</span>,
-        <span class="sig-arg">keep_bang_comments</span>=<span class="sig-default">False</span>)</span>
-  </h3>
-  </td><td align="right" valign="top"
-    ><span class="codelink"><a href="rcssmin-pysrc.html#cssmin">source&nbsp;code</a></span>&nbsp;
-    </td>
-  </tr></table>
-  
-  Minify CSS.
-  <dl class="fields">
-    <dt>Parameters:</dt>
-    <dd><ul class="nomargin-top">
-        <li><strong class="pname"><code>style</code></strong> (<tt class="rst-docutils literal">str</tt>) - CSS to minify</li>
-        <li><strong class="pname"><code>keep_bang_comments</code></strong> (<tt class="rst-docutils literal">bool</tt>) - Keep comments starting with an exclamation mark? (<tt class="rst-docutils literal"><span class="pre">/*!...*/</span></tt>)</li>
-    </ul></dd>
-    <dt>Returns: <tt class="rst-docutils literal">str</tt></dt>
-        <dd>Minified style</dd>
-  </dl>
-</td></tr></table>
-</div>
-<br />
-<!-- ==================== NAVIGATION BAR ==================== -->
-<table class="navbar" border="0" width="100%" cellpadding="0"
-       bgcolor="#a0c0ff" cellspacing="0">
-  <tr valign="middle">
-  <!-- Home link -->
-      <th bgcolor="#70b0f0" class="navbar-select"
-          >&nbsp;&nbsp;&nbsp;Home&nbsp;&nbsp;&nbsp;</th>
+            .section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Personal Energy Audit</h1>
+            <p class="tagline">Understanding Your Thermodynamic Baseline</p>
+        </header>
+        
+        <div class="intro">
+            <p><strong>What this tool measures:</strong> This audit helps you understand the actual energy flows in your life—not as moral judgment, but as physics. Just like a car needs fuel to run, you need energy (metabolic budget) to maintain your life, pursue goals, and build capability.</p>
+            
+            <p style="margin-top: 1rem;"><strong>Why this matters:</strong> When people say "I'm exhausted" or "I can't think straight," they're often describing a real thermodynamic condition. This isn't weakness—it's a predictable result of specific conditions. Understanding these conditions gives you strategic options, not excuses.</p>
+            
+            <div class="info-box" style="margin-top: 1.5rem;">
+                <h4>The Core Equation: Personal Information Basis (PIB)</h4>
+                <p><strong>PIB = (Energy Available - Energy Wasted) × Capability Multiplier</strong></p>
+                <p style="margin-top: 0.5rem;">When waste exceeds available energy, your PIB goes negative—you're cannibalizing your health, relationships, or savings to survive. This tool helps you see which variables you can actually change.</p>
+            </div>
+        </div>
+        
+        <!-- Path Selection -->
+        <section class="section" id="pathSelection">
+            <h2>Step 1: Choose Your Current Situation</h2>
+            <p class="help-text">Select the path that best describes your current living situation. This helps us ask the right questions for your reality.</p>
+            
+            <div class="path-selector">
+                <div class="path-option" onclick="selectPath('independent', this)">
+                    <input type="radio" name="path" id="path-independent" value="independent" required>
+                    <div class="path-title">Currently Independent</div>
+                    <div class="path-description">
+                        I'm financially responsible for my own living expenses (rent, food, utilities, etc.). I may have roommates or a partner, but I'm not living with family who cover most expenses.
+                    </div>
+                    <div class="path-examples">
+                        Examples: Own apartment, renting with roommates, living with partner and splitting costs, in dorms but paying own way
+                    </div>
+                </div>
+                
+                <div class="path-option" onclick="selectPath('transitional', this)">
+                    <input type="radio" name="path" id="path-transitional" value="transitional" required>
+                    <div class="path-title">Living at Home / Transitional</div>
+                    <div class="path-description">
+                        I'm living with family who cover most major expenses (housing, food, utilities). I may work or contribute, but I'm not yet financially independent. I'm preparing for future independence.
+                    </div>
+                    <div class="path-examples">
+                        Examples: Living with parents/family, expenses mostly covered, may have part-time job, building toward independence
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" class="btn-primary" id="continueBtn" disabled onclick="continuePath()">
+                    Continue to Assessment
+                </button>
+            </div>
+        </section>
+        
+        <form id="auditForm" class="hidden">
+            <!-- INDEPENDENT PATH SECTIONS -->
+            <div id="independentSections" class="hidden">
+                <!-- Section 1: Net Metabolic Surplus -->
+                <section class="section">
+                    <h2>1. Net Metabolic Surplus</h2>
+                    <p class="help-text">This measures your basic energy margin: what's left after covering survival needs.</p>
+                    
+                    <div class="input-group">
+                        <label for="monthlyIncome">
+                            Monthly take-home income (after taxes)
+                            <span class="help-text">Include all income sources, financial aid, support</span>
+                        </label>
+                        <input type="number" id="monthlyIncome" name="monthlyIncome" min="0" step="100" aria-describedby="income-help">
+                        <span id="income-help" class="sr-only">Enter your monthly income in dollars</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="fixedCosts">
+                            Total monthly fixed costs
+                            <span class="help-text">Rent/housing + food + utilities + transportation + debt payments + insurance</span>
+                        </label>
+                        <input type="number" id="fixedCosts" name="fixedCosts" min="0" step="100" aria-describedby="costs-help">
+                        <span id="costs-help" class="sr-only">Enter your total monthly fixed expenses in dollars</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="workHours">
+                            Hours per week spent on work/school/caregiving
+                            <span class="help-text">Include commute time, homework, and unpaid labor</span>
+                        </label>
+                        <input type="number" id="workHours" name="workHours" min="0" max="168" step="1" aria-describedby="hours-help">
+                        <span id="hours-help" class="sr-only">Enter total weekly hours committed to work, school, or caregiving</span>
+                    </div>
+                </section>
+                
+                <!-- Section 2: Decision Density -->
+                <section class="section">
+                    <h2>2. Decision Density</h2>
+                    <p class="help-text">Decision-making consumes mental energy. High density without routines creates cognitive friction.</p>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="routine-label">
+                        <label id="routine-label">How many of your daily activities follow predictable routines?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="routine1" name="routine" value="1">
+                            <label for="routine1">
+                                <strong>Almost none</strong> — Most days are chaotic. I'm constantly making decisions about basic things like when to eat, what to wear, how to get places.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="routine2" name="routine" value="2">
+                            <label for="routine2">
+                                <strong>A few routines</strong> — I have some patterns but most of my day requires active decision-making.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="routine3" name="routine" value="3">
+                            <label for="routine3">
+                                <strong>Moderate routines</strong> — About half my day is on autopilot and half requires decisions.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="routine4" name="routine" value="4">
+                            <label for="routine4">
+                                <strong>Strong routines</strong> — Most of my basic life is automated. I only make decisions about non-routine situations.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group" style="margin-top: 1.5rem;">
+                        <label for="stressfulDecisions">
+                            How many major stressful decisions are you currently facing?
+                            <span class="help-text">Examples: changing jobs, moving, health crises, financial emergencies, relationship changes</span>
+                        </label>
+                        <input type="number" id="stressfulDecisions" name="stressfulDecisions" min="0" max="20" step="1">
+                    </div>
+                </section>
+            </div>
+            
+            <!-- TRANSITIONAL PATH SECTIONS -->
+            <div id="transitionalSections" class="hidden">
+                <!-- Section 1: Development Margin -->
+                <section class="section">
+                    <h2>1. Development Margin</h2>
+                    <p class="help-text">This measures the time and resources available for building capabilities that will enable future independence.</p>
+                    
+                    <div class="input-group">
+                        <label for="schoolHours">
+                            Hours per week in classes and required study
+                            <span class="help-text">Class time + homework + projects</span>
+                        </label>
+                        <input type="number" id="schoolHours" name="schoolHours" min="0" max="80" step="1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="paidWorkHours">
+                            Hours per week in paid employment
+                            <span class="help-text">Include commute time to/from work</span>
+                        </label>
+                        <input type="number" id="paidWorkHours" name="paidWorkHours" min="0" max="80" step="1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="familyObligations">
+                            Hours per week on family obligations
+                            <span class="help-text">Caregiving for siblings/elders, household work, family business, cultural/religious duties</span>
+                        </label>
+                        <input type="number" id="familyObligations" name="familyObligations" min="0" max="80" step="1">
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="obligation-quality-label" style="margin-top: 1.5rem;">
+                        <label id="obligation-quality-label">Do your family obligations build skills useful for independence?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="obligation1" name="obligationQuality" value="1">
+                            <label for="obligation1">
+                                <strong>Pure extraction</strong> — I'm supporting them financially/emotionally. These duties don't teach me anything valuable.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="obligation2" name="obligationQuality" value="2">
+                            <label for="obligation2">
+                                <strong>Mostly extractive</strong> — Some household skills but mostly just labor that benefits them, not my development.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="obligation3" name="obligationQuality" value="3">
+                            <label for="obligation3">
+                                <strong>Mixed value</strong> — I'm learning some life skills (cooking, budgeting, caregiving) that will be useful.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="obligation4" name="obligationQuality" value="4">
+                            <label for="obligation4">
+                                <strong>Skill-building</strong> — My responsibilities teach valuable capabilities (management, technical skills, professional knowledge).
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group" style="margin-top: 1.5rem;">
+                        <label for="discretionaryMoney">
+                            Monthly money available for your development
+                            <span class="help-text">After personal expenses (phone, transport, food), what can you spend on: books, courses, professional clothes, networking events, saving for independence?</span>
+                        </label>
+                        <input type="number" id="discretionaryMoney" name="discretionaryMoney" min="0" step="25">
+                    </div>
+                </section>
+                
+                <!-- Section 2: Capability Trajectory -->
+                <section class="section">
+                    <h2>2. Capability Trajectory</h2>
+                    <p class="help-text">Are you actively building marketable skills, or just maintaining?</p>
+                    
+                    <div class="input-group">
+                        <label for="skillDevelopment">
+                            List specific capabilities you've developed in the past 6 months
+                            <span class="help-text">Examples: "Learned Python programming," "Became proficient in Excel," "Developed public speaking skills," "Managed social media for club"</span>
+                        </label>
+                        <textarea id="skillDevelopment" name="skillDevelopment" placeholder="Be specific about what you can now do that you couldn't before..."></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="deliberatePractice">
+                            Hours per week in deliberate skill practice
+                            <span class="help-text">Focused practice of marketable skills—not just passive class attendance. Examples: coding projects, writing portfolio, technical certifications, leadership roles</span>
+                        </label>
+                        <input type="number" id="deliberatePractice" name="deliberatePractice" min="0" max="40" step="1">
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="learning-environment-label">
+                        <label id="learning-environment-label">Does your home environment support skill development?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="environment1" name="learningEnvironment" value="1">
+                            <label for="environment1">
+                                <strong>Actively hostile</strong> — No quiet space, no internet access, family disrupts or discourages studying. I study in my car or library.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="environment2" name="learningEnvironment" value="2">
+                            <label for="environment2">
+                                <strong>Minimally supportive</strong> — Shared chaotic space, limited resources, family neutral about education.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="environment3" name="learningEnvironment" value="3">
+                            <label for="environment3">
+                                <strong>Generally supportive</strong> — Adequate space and resources, family values education even if they can't help.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="environment4" name="learningEnvironment" value="4">
+                            <label for="environment4">
+                                <strong>Highly supportive</strong> — Dedicated study space, good resources, family actively supports and facilitates learning.
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 3: Societal Inheritance Baseline -->
+                <section class="section">
+                    <h2>3. Societal Inheritance Baseline</h2>
+                    <p class="help-text">This measures your structural starting point—not to judge, but to understand the reality you're navigating. High inheritance means an easier path; low means a steeper climb. Neither is moral achievement or failure.</p>
+                    
+                    <div class="input-group">
+                        <label for="parentEducation">
+                            Highest education level of either parent/guardian
+                        </label>
+                        <select id="parentEducation" name="parentEducation">
+                            <option value="1">Less than high school</option>
+                            <option value="2">High school diploma or GED</option>
+                            <option value="3">Some college or technical training</option>
+                            <option value="4">Associate degree</option>
+                            <option value="5">Bachelor's degree</option>
+                            <option value="6">Graduate or professional degree</option>
+                        </select>
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="books-label">
+                        <label id="books-label">How many books were in your childhood home? (Sieben & Lechner Scale)</label>
+                        <span class="help-text" style="display: block; margin-bottom: 0.75rem;">This measures "informational density" of your developmental environment</span>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="books1" name="books" value="1">
+                            <label for="books1"><strong>0-10 books</strong> — Very few books, high activation energy for literacy</label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="books2" name="books" value="2">
+                            <label for="books2"><strong>11-25 books</strong> — Small collection</label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="books3" name="books" value="3">
+                            <label for="books3"><strong>26-100 books</strong> — Moderate collection, standard educational support</label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="books4" name="books" value="4">
+                            <label for="books4"><strong>101-200 books</strong> — Enriched environment</label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="books5" name="books" value="5">
+                            <label for="books5"><strong>201-500 books</strong> — Academic environment</label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="books6" name="books" value="6">
+                            <label for="books6"><strong>More than 500 books</strong> — Elite informational density</label>
+                        </div>
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="networks-label" style="margin-top: 1.5rem;">
+                        <label id="networks-label">Can your family connect you to professional opportunities?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="networks1" name="familyNetworks" value="1">
+                            <label for="networks1">
+                                <strong>No access</strong> — Family has no professional networks. I'm building everything from scratch.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="networks2" name="familyNetworks" value="2">
+                            <label for="networks2">
+                                <strong>Limited access</strong> — Some connections but in fields different from my goals.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="networks3" name="familyNetworks" value="3">
+                            <label for="networks3">
+                                <strong>Moderate access</strong> — Family can introduce me to some professionals or opportunities in my field.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="networks4" name="familyNetworks" value="4">
+                            <label for="networks4">
+                                <strong>Strong access</strong> — Family has extensive professional networks and actively helps with jobs, internships, mentors.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="safety-net-label" style="margin-top: 1.5rem;">
+                        <label id="safety-net-label">If you lost income or took a career risk, could family support you?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="safety1" name="safetyNet" value="1">
+                            <label for="safety1">
+                                <strong>No safety net</strong> — If I lose income, I'm on my own. No margin for risk or experimentation.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="safety2" name="safetyNet" value="2">
+                            <label for="safety2">
+                                <strong>Emergency only</strong> — Family could help briefly in crisis but not support career development.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="safety3" name="safetyNet" value="3">
+                            <label for="safety3">
+                                <strong>Moderate support</strong> — Could move home temporarily for unpaid internship or career transition.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="safety4" name="safetyNet" value="4">
+                            <label for="safety4">
+                                <strong>Strong support</strong> — Family can fully support career development, internships, graduate school, entrepreneurship.
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 4: Future Horizon Coherence -->
+                <section class="section">
+                    <h2>4. Future Horizon Coherence</h2>
+                    <p class="help-text">Can you clearly imagine and plan the path to independence?</p>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="future-vision-label">
+                        <label id="future-vision-label">Can you clearly imagine yourself living independently in 2 years?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="vision1" name="futureVision" value="1">
+                            <label for="vision1">
+                                <strong>Complete blank / terrifying void</strong> — I can't picture it at all. The future is overwhelming and unclear.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="vision2" name="futureVision" value="2">
+                            <label for="vision2">
+                                <strong>Vague hope</strong> — I hope something works out but don't have a clear picture of how I'll get there.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="vision3" name="futureVision" value="3">
+                            <label for="vision3">
+                                <strong>General outline</strong> — I can imagine the basics (job, apartment) but details are fuzzy.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="vision4" name="futureVision" value="4">
+                            <label for="vision4">
+                                <strong>Clear detailed vision</strong> — I can picture specific job, living situation, budget. I know what steps to take.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="cost-knowledge-label" style="margin-top: 1.5rem;">
+                        <label id="cost-knowledge-label">Do you know what it actually costs to live independently in your area?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="cost1" name="costKnowledge" value="1">
+                            <label for="cost1">
+                                <strong>No idea</strong> — I haven't looked into actual costs of rent, utilities, food, insurance, etc.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="cost2" name="costKnowledge" value="2">
+                            <label for="cost2">
+                                <strong>Wild guesses</strong> — I have rough estimates but they're probably way off from reality.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="cost3" name="costKnowledge" value="3">
+                            <label for="cost3">
+                                <strong>Good estimates</strong> — I've researched and have realistic numbers for major expenses.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="cost4" name="costKnowledge" value="4">
+                            <label for="cost4">
+                                <strong>Detailed budget</strong> — I've created a complete budget with all expenses calculated from real data.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="radio-group" role="radiogroup" aria-labelledby="plan-label" style="margin-top: 1.5rem;">
+                        <label id="plan-label">Do you have a realistic plan to get from here to independence?</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="plan1" name="plan" value="1">
+                            <label for="plan1">
+                                <strong>No plan</strong> — I'm hoping things work out somehow but don't have concrete steps.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="plan2" name="plan" value="2">
+                            <label for="plan2">
+                                <strong>Vague plan</strong> — "Graduate and get a job" level of planning, no specific steps or timeline.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="plan3" name="plan" value="3">
+                            <label for="plan3">
+                                <strong>Basic roadmap</strong> — I have general steps and timeline but need to fill in details.
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="plan4" name="plan" value="4">
+                            <label for="plan4">
+                                <strong>Detailed action plan</strong> — Specific steps with timeline, backup plans, milestones to track progress.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group" style="margin-top: 1.5rem;">
+                        <label for="obstacles">
+                            What specific obstacles prevent or worry you about achieving independence?
+                            <span class="help-text">Be honest—this helps identify what you need to address</span>
+                        </label>
+                        <textarea id="obstacles" name="obstacles" placeholder="Examples: Don't know if I can earn enough, afraid of managing money, family expects me to stay, cultural barriers, don't know how to find housing..."></textarea>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- SHARED SECTIONS (both paths) -->
+            
+            <!-- Role Strain -->
+            <section class="section">
+                <h2 id="roleStrainTitle">3. Role Strain (Morphic Fidelity)</h2>
+                <p class="help-text">This measures the gap between who you actually are and who you must pretend to be. Large gaps consume massive energy.</p>
+                
+                <div class="radio-group" role="radiogroup" aria-labelledby="alignment-label">
+                    <label id="alignment-label">How aligned are your daily roles with your core values and authentic self?</label>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="alignment1" name="alignment" value="1">
+                        <label for="alignment1">
+                            <strong>Severe misalignment</strong> — I feel like I'm constantly acting. My roles require me to suppress who I really am. It's exhausting.
+                        </label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="alignment2" name="alignment" value="2">
+                        <label for="alignment2">
+                            <strong>Significant tension</strong> — Some roles feel authentic, but major parts of my life require me to be someone I'm not.
+                        </label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="alignment3" name="alignment" value="3">
+                        <label for="alignment3">
+                            <strong>Moderate fit</strong> — My roles generally match who I am, with occasional situations where I have to compromise.
+                        </label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="alignment4" name="alignment" value="4">
+                        <label for="alignment4">
+                            <strong>Strong alignment</strong> — My daily life allows me to be authentic. I rarely feel like I'm pretending.
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <label for="roleConflict">
+                        Describe any major conflicts between different roles you play (Optional)
+                        <span class="help-text">Example: "Traditional family expectations vs. personal values" or "Ambitious student vs. caregiver responsibilities"</span>
+                    </label>
+                    <textarea id="roleConflict" name="roleConflict" placeholder="Optional: Describe the tensions you experience..."></textarea>
+                </div>
+            </section>
+            
+            <!-- Network Balance -->
+            <section class="section">
+                <h2 id="networkTitle">4. Network Balance</h2>
+                <p class="help-text">You need both types: strong ties (family/close friends) provide safety nets; weak ties (acquaintances) provide opportunities.</p>
+                
+                <div class="input-group">
+                    <label for="strongTies">
+                        How many people could you call at 3 AM in a crisis?
+                        <span class="help-text">People who would actually show up: lend money, help you move, support you through trauma</span>
+                    </label>
+                    <input type="number" id="strongTies" name="strongTies" min="0" max="50" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="weakTies">
+                        How many people could introduce you to new opportunities?
+                        <span class="help-text">Acquaintances in different fields, different social circles who might know about jobs, resources, connections</span>
+                    </label>
+                    <input type="number" id="weakTies" name="weakTies" min="0" max="200" step="1">
+                </div>
+                
+                <div class="radio-group" role="radiogroup" aria-labelledby="isolation-label" style="margin-top: 1.5rem;">
+                    <label id="isolation-label">How often do you feel socially isolated or alone?</label>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="isolation1" name="isolation" value="1">
+                        <label for="isolation1"><strong>Almost always</strong> — I feel deeply alone most of the time</label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="isolation2" name="isolation" value="2">
+                        <label for="isolation2"><strong>Frequently</strong> — Several times a week I feel isolated</label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="isolation3" name="isolation" value="3">
+                        <label for="isolation3"><strong>Occasionally</strong> — Sometimes I feel alone, but it passes</label>
+                    </div>
+                    
+                    <div class="radio-option">
+                        <input type="radio" id="isolation4" name="isolation" value="4">
+                        <label for="isolation4"><strong>Rarely</strong> — I generally feel connected to others</label>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="button-group">
+                <button type="submit" class="btn-primary">Calculate My Energy Baseline</button>
+                <button type="button" class="btn-secondary" id="resetBtn">Clear and Start Over</button>
+            </div>
+        </form>
+        
+        <div id="results" class="results">
+            <section class="section">
+                <div class="score-card">
+                    <div class="score-label">Your Personal Information Basis (PIB)</div>
+                    <div class="score-number" id="pibScore">0</div>
+                    <div id="zoneLabel"></div>
+                </div>
+                
+                <div id="inheritanceBaseline" class="baseline-display hidden">
+                    <!-- Populated for transitional students -->
+                </div>
+                
+                <div class="metric-breakdown" id="metricBreakdown"></div>
+                
+                <div id="interpretation" class="interpretation"></div>
+                
+                <div class="recommendations" id="recommendations"></div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn-primary" id="saveBtn">Save This Assessment</button>
+                    <button type="button" class="btn-secondary" id="exportBtn">Export Results</button>
+                    <button type="button" class="btn-secondary" id="newAssessmentBtn">Take New Assessment</button>
+                </div>
+            </section>
+            
+            <section class="section progress-section" id="progressSection" style="display: none;">
+                <h2>Your Progress Over Time</h2>
+                <p class="help-text">Tracking changes helps you see if interventions are working. Look for trends, not day-to-day fluctuations.</p>
+                <div id="historyList"></div>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        let selectedPath = null;
+        
+        // Path selection
+        function selectPath(path, element) {
+            selectedPath = path;
+            
+            // Update radio button
+            document.getElementById('path-' + path).checked = true;
+            
+            // Visual feedback
+            document.querySelectorAll('.path-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Enable continue button
+            document.getElementById('continueBtn').disabled = false;
+        }
+        
+        function continuePath() {
+            if (!selectedPath) return;
+            
+            // Hide path selection
+            document.getElementById('pathSelection').classList.add('hidden');
+            
+            // Show form
+            document.getElementById('auditForm').classList.remove('hidden');
+            
+            // Show appropriate sections
+            if (selectedPath === 'independent') {
+                document.getElementById('independentSections').classList.remove('hidden');
+                document.getElementById('transitionalSections').classList.add('hidden');
+                
+                // Update section numbers for shared sections
+                document.getElementById('roleStrainTitle').textContent = '3. Role Strain (Morphic Fidelity)';
+                document.getElementById('networkTitle').textContent = '4. Network Balance';
+                
+                // Make independent fields required
+                document.getElementById('monthlyIncome').required = true;
+                document.getElementById('fixedCosts').required = true;
+                document.getElementById('workHours').required = true;
+                document.querySelectorAll('#independentSections input[type="radio"]').forEach(r => {
+                    if (r.name === 'routine') r.required = true;
+                });
+                document.getElementById('stressfulDecisions').required = true;
+            } else {
+                document.getElementById('independentSections').classList.add('hidden');
+                document.getElementById('transitionalSections').classList.remove('hidden');
+                
+                // Update section numbers for shared sections
+                document.getElementById('roleStrainTitle').textContent = '5. Role Strain (Morphic Fidelity)';
+                document.getElementById('networkTitle').textContent = '6. Network Balance';
+                
+                // Make transitional fields required
+                document.getElementById('schoolHours').required = true;
+                document.getElementById('paidWorkHours').required = true;
+                document.getElementById('familyObligations').required = true;
+                document.querySelectorAll('#transitionalSections input[type="radio"]').forEach(r => {
+                    r.required = true;
+                });
+                document.getElementById('deliberatePractice').required = true;
+                document.getElementById('discretionaryMoney').required = true;
+            }
+            
+            // Make shared fields required
+            document.querySelectorAll('input[name="alignment"]').forEach(r => r.required = true);
+            document.getElementById('strongTies').required = true;
+            document.getElementById('weakTies').required = true;
+            document.querySelectorAll('input[name="isolation"]').forEach(r => r.required = true);
+            
+            // Scroll to form
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Form handling
+        const form = document.getElementById('auditForm');
+        const resultsDiv = document.getElementById('results');
+        const progressSection = document.getElementById('progressSection');
+        
+        // Radio option highlighting
+        document.querySelectorAll('.radio-option input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const groupName = this.name;
+                document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+                    r.closest('.radio-option').classList.remove('selected');
+                });
+                this.closest('.radio-option').classList.add('selected');
+            });
+        });
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateResults();
+        });
+        
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to clear all your answers and start over?')) {
+                form.reset();
+                document.querySelectorAll('.radio-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                document.querySelectorAll('.path-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                resultsDiv.style.display = 'none';
+                form.classList.add('hidden');
+                document.getElementById('pathSelection').classList.remove('hidden');
+                selectedPath = null;
+                document.getElementById('continueBtn').disabled = true;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        
+        // Save button
+        document.getElementById('saveBtn').addEventListener('click', saveAssessment);
+        
+        // Export button
+        document.getElementById('exportBtn').addEventListener('click', exportResults);
+        
+        // New assessment button
+        document.getElementById('newAssessmentBtn').addEventListener('click', function() {
+            form.reset();
+            document.querySelectorAll('.radio-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelectorAll('.path-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            resultsDiv.style.display = 'none';
+            form.classList.add('hidden');
+            document.getElementById('pathSelection').classList.remove('hidden');
+            selectedPath = null;
+            document.getElementById('continueBtn').disabled = true;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        function calculateResults() {
+            let results;
+            
+            if (selectedPath === 'independent') {
+                results = calculateIndependentResults();
+            } else {
+                results = calculateTransitionalResults();
+            }
+            
+            displayResults(results);
+            window.currentResults = results;
+        }
+        
+        function calculateIndependentResults() {
+            // Get form values
+            const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
+            const fixedCosts = parseFloat(document.getElementById('fixedCosts').value) || 0;
+            const workHours = parseFloat(document.getElementById('workHours').value) || 0;
+            const routine = parseInt(document.querySelector('input[name="routine"]:checked').value);
+            const stressfulDecisions = parseInt(document.getElementById('stressfulDecisions').value);
+            const alignment = parseInt(document.querySelector('input[name="alignment"]:checked').value);
+            const strongTies = parseInt(document.getElementById('strongTies').value);
+            const weakTies = parseInt(document.getElementById('weakTies').value);
+            const isolation = parseInt(document.querySelector('input[name="isolation"]:checked').value);
+            
+            // Calculate component scores (0-100 scale)
+            
+            // 1. Net Metabolic Surplus (0-100)
+            const surplus = income - fixedCosts;
+            const surplusRatio = income > 0 ? (surplus / income) : 0;
+            let surplusScore = 0;
+            if (surplusRatio >= 0.30) surplusScore = 100;
+            else if (surplusRatio >= 0.20) surplusScore = 80;
+            else if (surplusRatio >= 0.10) surplusScore = 60;
+            else if (surplusRatio >= 0) surplusScore = 40;
+            else surplusScore = Math.max(0, 40 + (surplusRatio * 200));
+            
+            // Adjust for time poverty
+            if (workHours > 60) surplusScore *= 0.8;
+            else if (workHours > 50) surplusScore *= 0.9;
+            
+            // 2. Decision Efficiency (0-100)
+            const routineScore = routine * 25;
+            const decisionPenalty = Math.min(stressfulDecisions * 5, 40);
+            const decisionScore = Math.max(0, routineScore - decisionPenalty);
+            
+            // 3. Morphic Fidelity (0-100)
+            const morphicScore = alignment * 25;
+            
+            // 4. Network Resilience (0-100)
+            let networkScore = 0;
+            if (strongTies >= 5) networkScore += 40;
+            else if (strongTies >= 3) networkScore += 30;
+            else if (strongTies >= 1) networkScore += 20;
+            
+            if (weakTies >= 20) networkScore += 30;
+            else if (weakTies >= 10) networkScore += 20;
+            else if (weakTies >= 5) networkScore += 10;
+            else networkScore += 5;
+            
+            const isolationBonus = isolation * 7.5;
+            networkScore += isolationBonus;
+            networkScore = Math.min(networkScore, 100);
+            
+            // Calculate PIB (weighted average)
+            const weights = {
+                surplus: 0.30,
+                decision: 0.25,
+                morphic: 0.25,
+                network: 0.20
+            };
+            
+            const pib = (
+                surplusScore * weights.surplus +
+                decisionScore * weights.decision +
+                morphicScore * weights.morphic +
+                networkScore * weights.network
+            );
+            
+            return {
+                date: new Date().toISOString(),
+                path: 'independent',
+                pib: Math.round(pib),
+                surplus: Math.round(surplusScore),
+                decision: Math.round(decisionScore),
+                morphic: Math.round(morphicScore),
+                network: Math.round(networkScore),
+                rawData: {
+                    income, fixedCosts, workHours, routine, stressfulDecisions,
+                    alignment, strongTies, weakTies, isolation
+                }
+            };
+        }
+        
+        function calculateTransitionalResults() {
+            // Get form values
+            const schoolHours = parseFloat(document.getElementById('schoolHours').value) || 0;
+            const paidWorkHours = parseFloat(document.getElementById('paidWorkHours').value) || 0;
+            const familyObligations = parseFloat(document.getElementById('familyObligations').value) || 0;
+            const obligationQuality = parseInt(document.querySelector('input[name="obligationQuality"]:checked').value);
+            const discretionaryMoney = parseFloat(document.getElementById('discretionaryMoney').value) || 0;
+            const deliberatePractice = parseFloat(document.getElementById('deliberatePractice').value) || 0;
+            const learningEnvironment = parseInt(document.querySelector('input[name="learningEnvironment"]:checked').value);
+            const parentEducation = parseInt(document.getElementById('parentEducation').value);
+            const books = parseInt(document.querySelector('input[name="books"]:checked').value);
+            const familyNetworks = parseInt(document.querySelector('input[name="familyNetworks"]:checked').value);
+            const safetyNet = parseInt(document.querySelector('input[name="safetyNet"]:checked').value);
+            const futureVision = parseInt(document.querySelector('input[name="futureVision"]:checked').value);
+            const costKnowledge = parseInt(document.querySelector('input[name="costKnowledge"]:checked').value);
+            const plan = parseInt(document.querySelector('input[name="plan"]:checked').value);
+            const alignment = parseInt(document.querySelector('input[name="alignment"]:checked').value);
+            const strongTies = parseInt(document.getElementById('strongTies').value);
+            const weakTies = parseInt(document.getElementById('weakTies').value);
+            const isolation = parseInt(document.querySelector('input[name="isolation"]:checked').value);
+            
+            // Calculate Development Margin (0-100)
+            const totalCommitted = schoolHours + paidWorkHours + familyObligations;
+            const sleepHours = 56; // 8 hrs/night
+            const discretionaryHours = Math.max(0, 168 - sleepHours - totalCommitted);
+            
+            let devMarginScore = 0;
+            if (discretionaryHours >= 20) devMarginScore = 80;
+            else if (discretionaryHours >= 15) devMarginScore = 65;
+            else if (discretionaryHours >= 10) devMarginScore = 50;
+            else if (discretionaryHours >= 5) devMarginScore = 35;
+            else devMarginScore = 20;
+            
+            // Adjust for obligation quality
+            const qualityBonus = (obligationQuality - 2) * 5; // -5 to +10
+            devMarginScore += qualityBonus;
+            
+            // Adjust for discretionary money
+            if (discretionaryMoney >= 200) devMarginScore += 10;
+            else if (discretionaryMoney >= 100) devMarginScore += 5;
+            else if (discretionaryMoney < 50) devMarginScore -= 5;
+            
+            devMarginScore = Math.max(0, Math.min(100, devMarginScore));
+            
+            // Calculate Capability Trajectory (0-100)
+            let capabilityScore = 0;
+            
+            // Deliberate practice component (0-50)
+            if (deliberatePractice >= 10) capabilityScore += 50;
+            else if (deliberatePractice >= 5) capabilityScore += 35;
+            else if (deliberatePractice >= 2) capabilityScore += 20;
+            else capabilityScore += 10;
+            
+            // Learning environment (0-25)
+            capabilityScore += (learningEnvironment - 1) * 8.33;
+            
+            // Skill development text (0-25)
+            const skillText = document.getElementById('skillDevelopment').value.trim();
+            if (skillText.length > 200) capabilityScore += 25;
+            else if (skillText.length > 100) capabilityScore += 20;
+            else if (skillText.length > 50) capabilityScore += 15;
+            else if (skillText.length > 0) capabilityScore += 10;
+            
+            capabilityScore = Math.min(100, capabilityScore);
+            
+            // Calculate Societal Inheritance Baseline (0-100) - displayed separately
+            const inheritanceScore = Math.round(
+                (parentEducation - 1) * 20 * 0.25 +  // 0-100 * 0.25
+                (books - 1) * 20 * 0.25 +             // 0-100 * 0.25
+                (familyNetworks - 1) * 33.33 * 0.25 + // 0-100 * 0.25
+                (safetyNet - 1) * 33.33 * 0.25        // 0-100 * 0.25
+            );
+            
+            // Calculate Future Horizon Coherence (0-100)
+            const futureScore = Math.round(
+                (futureVision - 1) * 33.33 * 0.4 +   // Vision clarity
+                (costKnowledge - 1) * 33.33 * 0.3 +  // Cost knowledge
+                (plan - 1) * 33.33 * 0.3             // Plan quality
+            );
+            
+            // Calculate Morphic Fidelity (0-100)
+            const morphicScore = alignment * 25;
+            
+            // Calculate Network Resilience (0-100)
+            let networkScore = 0;
+            if (strongTies >= 5) networkScore += 40;
+            else if (strongTies >= 3) networkScore += 30;
+            else if (strongTies >= 1) networkScore += 20;
+            
+            if (weakTies >= 20) networkScore += 30;
+            else if (weakTies >= 10) networkScore += 20;
+            else if (weakTies >= 5) networkScore += 10;
+            else networkScore += 5;
+            
+            const isolationBonus = isolation * 7.5;
+            networkScore += isolationBonus;
+            networkScore = Math.min(networkScore, 100);
+            
+            // Calculate PIB for transitional students
+            const weights = {
+                devMargin: 0.25,
+                capability: 0.25,
+                future: 0.20,
+                morphic: 0.15,
+                network: 0.15
+            };
+            
+            const pib = (
+                devMarginScore * weights.devMargin +
+                capabilityScore * weights.capability +
+                futureScore * weights.future +
+                morphicScore * weights.morphic +
+                networkScore * weights.network
+            );
+            
+            return {
+                date: new Date().toISOString(),
+                path: 'transitional',
+                pib: Math.round(pib),
+                devMargin: Math.round(devMarginScore),
+                capability: Math.round(capabilityScore),
+                inheritance: inheritanceScore,
+                future: Math.round(futureScore),
+                morphic: Math.round(morphicScore),
+                network: Math.round(networkScore),
+                rawData: {
+                    schoolHours, paidWorkHours, familyObligations, obligationQuality,
+                    discretionaryMoney, deliberatePractice, learningEnvironment,
+                    parentEducation, books, familyNetworks, safetyNet,
+                    futureVision, costKnowledge, plan,
+                    alignment, strongTies, weakTies, isolation,
+                    discretionaryHours
+                }
+            };
+        }
+        
+        function displayResults(results) {
+            // Update PIB score
+            document.getElementById('pibScore').textContent = results.pib;
+            
+            // Determine zone
+            let zone, zoneClass, zoneLabel;
+            if (results.pib >= 65) {
+                zone = 'Construction';
+                zoneClass = 'zone-positive';
+                zoneLabel = 'Zone of Construction - Building Capability';
+            } else if (results.pib >= 40) {
+                zone = 'Stagnation';
+                zoneClass = 'zone-neutral';
+                zoneLabel = 'Zone of Stagnation - Breaking Even';
+            } else {
+                zone = 'Collapse';
+                zoneClass = 'zone-negative';
+                zoneLabel = 'Zone of Collapse - Losing Ground';
+            }
+            
+            document.getElementById('zoneLabel').textContent = zoneLabel;
+            
+            // Display metrics based on path
+            const breakdown = document.getElementById('metricBreakdown');
+            
+            if (results.path === 'independent') {
+                breakdown.innerHTML = `
+                    <div class="metric-item">
+                        <div class="metric-name">Net Metabolic Surplus</div>
+                        <div class="metric-value">${results.surplus}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Decision Efficiency</div>
+                        <div class="metric-value">${results.decision}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Role Alignment (Morphic Fidelity)</div>
+                        <div class="metric-value">${results.morphic}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Network Resilience</div>
+                        <div class="metric-value">${results.network}/100</div>
+                    </div>
+                `;
+                document.getElementById('inheritanceBaseline').classList.add('hidden');
+            } else {
+                breakdown.innerHTML = `
+                    <div class="metric-item">
+                        <div class="metric-name">Development Margin</div>
+                        <div class="metric-value">${results.devMargin}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Capability Trajectory</div>
+                        <div class="metric-value">${results.capability}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Future Horizon Coherence</div>
+                        <div class="metric-value">${results.future}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Role Alignment (Morphic Fidelity)</div>
+                        <div class="metric-value">${results.morphic}/100</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-name">Network Resilience</div>
+                        <div class="metric-value">${results.network}/100</div>
+                    </div>
+                `;
+                
+                // Display inheritance baseline
+                const inheritanceDiv = document.getElementById('inheritanceBaseline');
+                inheritanceDiv.classList.remove('hidden');
+                
+                let inheritanceInterpretation = '';
+                if (results.inheritance >= 75) {
+                    inheritanceInterpretation = 'Your structural starting point provides significant advantages—high parental education, rich informational environment, professional networks, and financial safety net. This is not a moral achievement; it\'s inherited privilege. The question is: what responsibility does this create?';
+                } else if (results.inheritance >= 50) {
+                    inheritanceInterpretation = 'Your structural starting point provides moderate support—some educational background, decent resources, limited networks. You have more foundation than many, but still face real barriers others don\'t.';
+                } else if (results.inheritance >= 25) {
+                    inheritanceInterpretation = 'Your structural starting point provides limited support—minimal educational background, few books, limited networks, little safety net. You\'re building from a lower base than many peers. The hill is steeper, not impossible.';
+                } else {
+                    inheritanceInterpretation = 'Your structural starting point provides minimal support—you\'re building almost everything from scratch. This is the steepest climb. None of this is your fault, but it is your reality. You\'ll need to be strategic about every resource.';
+                }
+                
+                inheritanceDiv.innerHTML = `
+                    <h3>Societal Inheritance Baseline: ${results.inheritance}/100</h3>
+                    <p><strong>What this measures:</strong> Your structural starting point—not character, but circumstances. This score combines parental education, informational environment (books), professional networks, and financial safety net.</p>
+                    <p style="margin-top: 0.75rem;"><strong>Your situation:</strong> ${inheritanceInterpretation}</p>
+                    <p style="margin-top: 0.75rem; font-style: italic; color: var(--text-muted);">Remember: High inheritance isn't moral achievement. Low inheritance isn't moral failure. Both are physics—the conditions you're navigating.</p>
+                `;
+            }
+            
+            // Generate interpretation
+            const interpretation = document.getElementById('interpretation');
+            interpretation.className = 'interpretation ' + zoneClass;
+            interpretation.innerHTML = generateInterpretation(results, zone);
+            
+            // Generate recommendations
+            const recommendations = generateRecommendations(results);
+            document.getElementById('recommendations').innerHTML = recommendations;
+            
+            // Show results
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        function generateInterpretation(results, zone) {
+            let text = '';
+            
+            if (results.path === 'independent') {
+                if (zone === 'Construction') {
+                    text = `
+                        <h4>You're in the Zone of Construction</h4>
+                        <p>Your thermodynamic baseline is positive—you have surplus energy available to build capability, deepen relationships, learn new skills, or pursue meaningful goals. This is not about being "successful" in conventional terms; it's about having the actual energy margin to construct something new rather than just maintaining what exists.</p>
+                        <p><strong>What this means:</strong> You're not just surviving; you have metabolic reserve to invest in your future. This is the foundation for genuine agency.</p>
+                    `;
+                } else if (zone === 'Stagnation') {
+                    text = `
+                        <h4>You're in the Zone of Stagnation</h4>
+                        <p>You're breaking even—enough energy to maintain current state, but not enough surplus to build something new. This is not failure; it's a specific thermodynamic condition. Many people spend years in this zone, feeling like they're "running in place."</p>
+                        <p><strong>What this means:</strong> You're not collapsing, but you're also not building capability. Small changes to reduce energy waste or increase energy capture could shift you into construction zone.</p>
+                    `;
+                } else {
+                    text = `
+                        <h4>You're in the Zone of Collapse</h4>
+                        <p>Your energy costs exceed your energy intake—you're in thermodynamic deficit. This is not a moral judgment; it's a physical reality. When PIB is negative, you're forced to cannibalize health, relationships, or savings just to survive day-to-day.</p>
+                        <p><strong>What this means:</strong> This is not sustainable long-term. The interventions you need are structural (reduce specific energy drains) not motivational ("try harder"). You need strategic changes, not more willpower.</p>
+                    `;
+                }
+            } else { // transitional
+                if (zone === 'Construction') {
+                    text = `
+                        <h4>You're in the Zone of Construction</h4>
+                        <p>You're building capability faster than you're depleting it. You have time and resources for skill development, a clear path forward, and supportive structures. You're on track for independence with growing capability.</p>
+                        <p><strong>What this means:</strong> The conditions are right for you to develop the skills and networks needed for viable independence. Keep investing in deliberate practice and strategic planning.</p>
+                    `;
+                } else if (zone === 'Stagnation') {
+                    text = `
+                        <h4>You're in the Zone of Stagnation</h4>
+                        <p>You're maintaining but not building. School obligations plus family duties consume most available energy. You're not collapsing, but you're not accumulating the skills and networks needed for independence at the rate you need to.</p>
+                        <p><strong>What this means:</strong> You need to shift some variables—either create more development margin (time/money) or use current time more strategically for capability building. Small changes could shift you to construction.</p>
+                    `;
+                } else {
+                    text = `
+                        <h4>You're in the Zone of Collapse</h4>
+                        <p>Your obligations prevent capability development. You're being extracted from (supporting family, working for survival) faster than you're building toward independence. The current trajectory doesn't lead to viable independence without structural changes.</p>
+                        <p><strong>What this means:</strong> This is not a character flaw—it's a thermodynamic reality. You need to change specific conditions: reduce extractive obligations, increase development time, or build capability more strategically with limited time. See recommendations below.</p>
+                    `;
+                }
+            }
+            
+            return text;
+        }
+        
+        function generateRecommendations(results) {
+            let recs = '<h3>Strategic Interventions</h3>';
+            recs += '<p>Based on your specific energy profile, here are targeted interventions. These are not generic advice—they respond to your actual scores.</p><ul>';
+            
+            if (results.path === 'independent') {
+                // Independent path recommendations
+                if (results.surplus < 50) {
+                    recs += '<li><strong>Critical: Net Metabolic Surplus</strong> — ';
+                    if (results.rawData.income - results.rawData.fixedCosts < 0) {
+                        recs += 'You\'re spending more than you earn. Immediate priorities: (1) Reduce fixed costs where possible; (2) Increase income; (3) Seek emergency assistance. This is not sustainable.';
+                    } else {
+                        recs += 'Your surplus is thin. Build emergency savings, look for ways to reduce fixed costs, or increase income. Time poverty (' + results.rawData.workHours + ' hrs/week) is also draining you.';
+                    }
+                    recs += '</li>';
+                }
+                
+                if (results.decision < 50) {
+                    recs += '<li><strong>Decision Efficiency</strong> — Automate basics: same breakfast daily, capsule wardrobe, meal planning. ';
+                    if (results.rawData.stressfulDecisions > 3) {
+                        recs += 'You have ' + results.rawData.stressfulDecisions + ' major stressors—can any be delayed or simplified?';
+                    }
+                    recs += '</li>';
+                }
+                
+                if (results.morphic < 50) {
+                    recs += '<li><strong>Critical: Role Alignment</strong> — You\'re spending massive energy maintaining a "mask." ';
+                    if (results.rawData.alignment === 1) {
+                        recs += 'Severe misalignment is not sustainable—it leads to burnout. ';
+                    }
+                    recs += 'Find micro-spaces for authenticity. Migrate toward aligned roles. Connect with others who share your values.</li>';
+                }
+                
+                if (results.network < 50) {
+                    recs += '<li><strong>Network Resilience</strong> — ';
+                    if (results.rawData.strongTies < 2) {
+                        recs += 'Low strong ties means you lack a safety net. Priority: Build 2-3 deep relationships. ';
+                    }
+                    if (results.rawData.weakTies < 5) {
+                        recs += 'Low weak ties means limited opportunities. Join communities, attend meetups, build acquaintance networks.';
+                    }
+                    recs += '</li>';
+                }
+                
+                // Positive reinforcement
+                if (results.surplus >= 70) recs += '<li><strong>Strength: Financial/Time Margin</strong> — Your surplus is healthy. Use this to invest in other areas or build reserves.</li>';
+                if (results.decision >= 70) recs += '<li><strong>Strength: Routine Efficiency</strong> — Your automated systems are working well.</li>';
+                if (results.morphic >= 70) recs += '<li><strong>Strength: Authentic Roles</strong> — Your life allows you to be yourself. This is rare—protect it.</li>';
+                if (results.network >= 70) recs += '<li><strong>Strength: Strong Network</strong> — You have both safety net and opportunity access.</li>';
+                
+            } else {
+                // Transitional path recommendations
+                if (results.devMargin < 50) {
+                    recs += '<li><strong>Critical: Development Margin</strong> — You have only ' + results.rawData.discretionaryHours + ' discretionary hours per week after all obligations. ';
+                    if (results.rawData.familyObligations > 20) {
+                        recs += 'Family obligations (' + results.rawData.familyObligations + ' hrs/week) are consuming significant development time. Can any be negotiated, shared, or converted into skill-building activities? ';
+                    }
+                    if (results.rawData.discretionaryMoney < 50) {
+                        recs += 'Limited discretionary money (<$50/month) restricts professional development. Look for free resources: library, online courses, campus organizations.';
+                    }
+                    recs += '</li>';
+                }
+                
+                if (results.capability < 50) {
+                    recs += '<li><strong>Capability Trajectory</strong> — ';
+                    if (results.rawData.deliberatePractice < 5) {
+                        recs += 'Only ' + results.rawData.deliberatePractice + ' hours/week in deliberate practice. What\'s ONE skill you could practice 1 hour/day for 90 days? ';
+                    }
+                    if (results.rawData.learningEnvironment <= 2) {
+                        recs += 'Your home environment doesn\'t support learning. Study at library, campus, coffee shop—anywhere with structure and resources. ';
+                    }
+                    const skillText = document.getElementById('skillDevelopment').value.trim();
+                    if (skillText.length < 50) {
+                        recs += 'Document your learning—build portfolio, create projects you can show employers.';
+                    }
+                    recs += '</li>';
+                }
+                
+                if (results.inheritance < 50) {
+                    recs += '<li><strong>Navigating Low Inheritance</strong> — You\'re building from a lower structural base. This requires strategic resource use: ';
+                    if (results.rawData.familyNetworks <= 2) {
+                        recs += 'Build your own professional networks (LinkedIn, campus career services, informational interviews). ';
+                    }
+                    if (results.rawData.safetyNet <= 2) {
+                        recs += 'Limited safety net means you need emergency fund before taking risks. Even $500 matters. ';
+                    }
+                    recs += 'Look for programs that reduce barriers: scholarships, mentorship programs, internship support.</li>';
+                }
+                
+                if (results.future < 50) {
+                    recs += '<li><strong>Critical: Future Horizon</strong> — ';
+                    if (results.rawData.costKnowledge <= 2) {
+                        recs += 'Research actual costs in Tampa Bay area: rent ($1200-1800/month for 1BR), utilities ($150), food ($300), transport ($200), insurance ($150). Total: ~$2000-2600/month = ~$14-16/hour full-time. ';
+                    }
+                    if (results.rawData.plan <= 2) {
+                        recs += 'Create specific 6-month, 1-year, 2-year plan with milestones. What needs to happen by when? ';
+                    }
+                    if (results.rawData.futureVision <= 2) {
+                        recs += 'Spend time visualizing viable future in detail. Interview people in jobs you want—how did they get there?';
+                    }
+                    recs += '</li>';
+                }
+                
+                if (results.morphic < 50) {
+                    recs += '<li><strong>Role Alignment</strong> — ';
+                    if (results.rawData.alignment === 1) {
+                        recs += 'Severe misalignment between your authentic self and required roles. ';
+                    }
+                    recs += 'Find communities where you can be authentic. If family expectations conflict with your goals, build coalition with others who understand. Seek counseling if cultural/family conflicts are intense.</li>';
+                }
+                
+                if (results.network < 50) {
+                    recs += '<li><strong>Network Resilience</strong> — ';
+                    if (results.rawData.strongTies < 2) {
+                        recs += 'Low strong ties means limited support system. Priority: Build 2-3 deep, reliable relationships. ';
+                    }
+                    if (results.rawData.weakTies < 5) {
+                        recs += 'Low weak ties means limited opportunity access. Join professional organizations, attend industry meetups, connect on LinkedIn.';
+                    }
+                    recs += '</li>';
+                }
+                
+                // Positive reinforcement
+                if (results.devMargin >= 70) recs += '<li><strong>Strength: Development Margin</strong> — You have good time and resources for skill-building. Use this advantage strategically.</li>';
+                if (results.capability >= 70) recs += '<li><strong>Strength: Capability Trajectory</strong> — You\'re actively building marketable skills. Document everything for portfolio.</li>';
+                if (results.inheritance >= 70) recs += '<li><strong>Strength: High Inheritance</strong> — Your structural advantages create responsibility—use them to help others build similar capabilities.</li>';
+                if (results.future >= 70) recs += '<li><strong>Strength: Clear Future Horizon</strong> — You have realistic vision and plan. Execute systematically and adjust as needed.</li>';
+                if (results.morphic >= 70) recs += '<li><strong>Strength: Authentic Roles</strong> — Your life allows you to be yourself. This is valuable—protect it.</li>';
+                if (results.network >= 70) recs += '<li><strong>Strength: Strong Network</strong> — You have both support and opportunity access. Help others build similar networks.</li>';
+            }
+            
+            recs += '</ul>';
+            
+            recs += '<div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-card); border-left: 4px solid var(--info); border-radius: 0 6px 6px 0;">';
+            recs += '<p><strong>Remember:</strong> These scores describe <em>conditions</em>, not character. Low scores aren\'t moral failures—they\'re opportunities for strategic intervention. High scores aren\'t moral achievements—they often reflect privilege and circumstances.</p>';
+            recs += '<p style="margin-top: 0.5rem;">The goal is <em>coherence</em>: Can you maintain your identity, pursue meaningful goals, and adapt without fragmenting? Track changes over time to see if your interventions work.</p>';
+            recs += '</div>';
+            
+            return recs;
+        }
+        
+        function saveAssessment() {
+            if (!window.currentResults) return;
+            
+            let history = JSON.parse(localStorage.getItem('energyAuditHistory') || '[]');
+            history.push(window.currentResults);
+            
+            if (history.length > 20) {
+                history = history.slice(-20);
+            }
+            
+            localStorage.setItem('energyAuditHistory', JSON.stringify(history));
+            displayHistory();
+            
+            alert('Assessment saved! You can track your progress over time.');
+        }
+        
+        function displayHistory() {
+            const history = JSON.parse(localStorage.getItem('energyAuditHistory') || '[]');
+            
+            if (history.length === 0) return;
+            
+            progressSection.style.display = 'block';
+            
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = history.reverse().map(item => {
+                const date = new Date(item.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let zoneLabel = '';
+                if (item.pib >= 65) zoneLabel = '🟢 Construction';
+                else if (item.pib >= 40) zoneLabel = '🟡 Stagnation';
+                else zoneLabel = '🔴 Collapse';
+                
+                const pathLabel = item.path === 'independent' ? 'Independent' : 'Transitional';
+                
+                return `
+                    <div class="history-item">
+                        <div>
+                            <div class="history-date">${date}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">${zoneLabel} • ${pathLabel}</div>
+                        </div>
+                        <div class="history-score">${item.pib}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function exportResults() {
+            if (!window.currentResults) return;
+            
+            const results = window.currentResults;
+            const date = new Date(results.date).toLocaleDateString('en-US');
+            
+            let zone;
+            if (results.pib >= 65) zone = 'Construction';
+            else if (results.pib >= 40) zone = 'Stagnation';
+            else zone = 'Collapse';
+            
+            const pathLabel = results.path === 'independent' ? 'Currently Independent' : 'Living at Home/Transitional';
+            
+            let exportText = `
+PERSONAL ENERGY AUDIT RESULTS
+Date: ${date}
+Path: ${pathLabel}
+Generated by Ethics Beyond Boundaries - Personal Energy Audit Tool
 
-  <!-- Tree link -->
-      <th>&nbsp;&nbsp;&nbsp;<a
-        href="module-tree.html">Trees</a>&nbsp;&nbsp;&nbsp;</th>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OVERALL SCORE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  <!-- Index link -->
-      <th>&nbsp;&nbsp;&nbsp;<a
-        href="identifier-index.html">Indices</a>&nbsp;&nbsp;&nbsp;</th>
+Personal Information Basis (PIB): ${results.pib}/100
+Zone: ${zone}
 
-  <!-- Help link -->
-      <th>&nbsp;&nbsp;&nbsp;<a
-        href="help.html">Help</a>&nbsp;&nbsp;&nbsp;</th>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMPONENT SCORES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`;
+            
+            if (results.path === 'independent') {
+                exportText += `
+Net Metabolic Surplus:    ${results.surplus}/100
+Decision Efficiency:      ${results.decision}/100
+Role Alignment:           ${results.morphic}/100
+Network Resilience:       ${results.network}/100
+`;
+            } else {
+                exportText += `
+Development Margin:       ${results.devMargin}/100
+Capability Trajectory:    ${results.capability}/100
+Future Horizon:           ${results.future}/100
+Role Alignment:           ${results.morphic}/100
+Network Resilience:       ${results.network}/100
 
-  <!-- Project homepage -->
-      <th class="navbar" align="right" width="100%">
-        <table border="0" cellpadding="0" cellspacing="0">
-          <tr><th class="navbar" align="center"
-            ><a href="http://opensource.perlig.de/rcssmin/" target="_top">Visit rcssmin Online</a></th>
-          </tr></table></th>
-  </tr>
-</table>
+Societal Inheritance Baseline: ${results.inheritance}/100
+(Structural starting point - not scored in PIB)
+`;
+            }
+            
+            exportText += `
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-<script type="text/javascript">
-  <!--
-  // Private objects are initially displayed (because if
-  // javascript is turned off then we want them to be
-  // visible); but by default, we want to hide them.  So hide
-  // them unless we have a cookie that says to show them.
-  checkCookie();
-  // -->
-</script>
+This assessment measures thermodynamic conditions, not moral worth.
+Low scores reveal strategic intervention points, not personal failures.
+
+For more information about the framework:
+Ethics Beyond Boundaries curriculum
+Professor Robert Arnett, Saint Petersburg College
+            `.trim();
+            
+            const blob = new Blob([exportText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `energy-audit-${date.replace(/\//g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Load history on page load
+        window.addEventListener('load', function() {
+            const history = JSON.parse(localStorage.getItem('energyAuditHistory') || '[]');
+            if (history.length > 0) {
+                displayHistory();
+            }
+        });
+    </script>
 </body>
 </html>
